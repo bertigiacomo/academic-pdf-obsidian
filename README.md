@@ -13,13 +13,14 @@ Academic PDF is based on [Advanced PDF Export](https://github.com/ShrekBytes/adv
 ## Features
 
 - **LaTeX typography.** Computer Modern (CMU Serif and CMU Typewriter, bundled), justified text with hyphenation in the note's language, LaTeX heading sizes and spacing, and no line break between a formula and the word or punctuation next to it.
+- **A Modern preset.** The same structure as a contemporary report: Google Sans (bundled), left-aligned text, space between paragraphs, theorems on a light panel and one green accent.
 - **Theorems and algorithms.** `theorem`, `lemma`, `corollary`, `definition`, `remark` and `proof` blocks, numbered like LaTeX; `algorithm` blocks in the style of algorithm2e, with keywords, line numbers and comments; six coloured boxes. They look the same in live preview as in the PDF.
 - **Cross-references.** `\ref{label}` points to any labelled theorem or algorithm and becomes "Theorem 2" or "Algorithm 1", in the note and in the PDF.
 - **Title page.** Title, authors, affiliation, date and abstract come from the frontmatter, and can be edited from the export window with **Edit title page**.
 - **Table of contents and numbering.** Numbered sections (1, 1.1, 1.1.1), a table of contents over as many pages as it needs, and front pages numbered i, ii, iii with the body from 1. PDF readers show the same page labels and a bookmark outline.
 - **Booktabs tables.** Three rules, no vertical lines, columns sized to their content, long tables split across pages with the header repeated.
 - **Live PDF preview.** A pane beside the note shows the paginated pages and updates as you type, re-laying out only the pages that changed. Long notes show real progress.
-- **Page breaks where you want them.** Hover between two blocks in the preview and click **New page here**. The note gets a `%% page break %%` comment, invisible in reading view.
+- **Page breaks where you want them.** Hover between two blocks in the preview and click **New page here**. The note gets a `%% page break %%` comment, invisible in reading view. Headings stay with their text, and no line of a paragraph is left alone.
 - **Export or print.** Save a PDF next to the note, or send it to any printer.
 
 ## Screenshots
@@ -27,6 +28,10 @@ Academic PDF is based on [Advanced PDF Export](https://github.com/ShrekBytes/adv
 **A whole document.** Title page and abstract from the frontmatter, table of contents with roman page numbers, then the body:
 
 ![Four pages of an exported PDF](screenshots/pages.png)
+
+**The Modern preset.** The same note with the Modern preset and numbered headings:
+
+![Four pages of the same note with the Modern preset](screenshots/pages-modern.png)
 
 **Next to LaTeX.** The same section through Academic PDF (left) and a standard LaTeX `article` with `amsthm` and `booktabs` (right):
 
@@ -125,7 +130,8 @@ Keys are case-insensitive. When the frontmatter has none of these keys, the PDF 
 Everything is under **Settings → Academic PDF**, and the most-used settings are also in the export window:
 
 - **Page:** size, orientation, margins.
-- **Typography:** font (Computer Modern by default, or any installed font), size, line spacing, code font, justification, hyphenation language.
+- **Style:** the preset, LaTeX or Modern. Each one sets fonts, margins, spacing, justification and colours, and remembers your changes.
+- **Typography:** font (Computer Modern or Google Sans, bundled, or any installed font), size, line spacing, code font, justification, hyphenation language.
 - **Structure:** title page, table of contents, numbered headings, a new page for each section.
 - **Academic:** numbering of theorems and algorithms, a paper look for blocks in the editor.
 - **Header and footer:** page numbers and their format, a running head with `{{title}}` and `{{date}}`.
@@ -141,9 +147,9 @@ Everything is under **Settings → Academic PDF**, and the most-used settings ar
 
 Academic PDF is a modified version of [Advanced PDF Export](https://github.com/ShrekBytes/advanced-pdf-export) 4.8.0 by [ShrekBytes](https://github.com/ShrekBytes), released under the GNU GPL v3. Its pagination engine, Electron export pipeline, PDF outline, MathJax and Mermaid handling are the foundation this plugin is built on.
 
-Modified in November 2026 by Giacomo Berti, who added:
+Modified since November 2026 by Giacomo Berti, who added:
 
-- **Look:** a LaTeX stylesheet with bundled Computer Modern fonts.
+- **Look:** a LaTeX stylesheet with bundled Computer Modern fonts, and a Modern one with bundled Google Sans.
 - **Academic blocks:** theorem-family, algorithm and box blocks, rendered in Obsidian's live preview and reading view as well as in the PDF.
 - **Cross-references:** `\ref{}` with LaTeX-style numbering.
 - **Document structure:** title page from the frontmatter (editable in the export window), multi-page table of contents, numbered headings, roman and arabic page numbers with PDF page labels, running heads.
@@ -156,3 +162,5 @@ Modified in November 2026 by Giacomo Berti, who added:
 [GNU General Public License v3.0](LICENSE). Copyright © ShrekBytes (Advanced PDF Export) and Giacomo Berti (Academic PDF).
 
 The bundled Computer Modern Unicode fonts (CMU 0.7.0, by Andrey V. Panov) are licensed under the SIL Open Font License 1.1: see [src/academic/fonts/OFL.txt](src/academic/fonts/OFL.txt).
+
+The bundled Google Sans and Google Sans Code fonts (Copyright 2025 The Google Sans Project Authors and The Google Sans Code Project Authors) are reduced versions under the same license: see [src/academic/fonts/OFL-google-sans.txt](src/academic/fonts/OFL-google-sans.txt). Google Sans is a trademark of Google LLC, which is not affiliated with this plugin.

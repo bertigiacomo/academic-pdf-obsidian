@@ -156,14 +156,14 @@ export function setLang(roots: HTMLElement[], lang: string): void {
 }
 
 /** A paragraph split across pages: its second part starts the next page and
- *  takes no \parindent. Same block tag on both sides, or no tags at all. */
+ *  takes no \parindent. Both parts carry the tags of the block they come from. */
 export function markContinuedParagraphs(pages: HTMLElement[][]): void {
   for (let i = 1; i < pages.length; i++) {
     const prev = pages[i - 1][pages[i - 1].length - 1];
     const first = pages[i][0];
     if (!first) continue;
     const continued = !!prev && prev.tagName === "P" && first.tagName === "P"
-      && prev.getAttribute("data-apdf-block") === first.getAttribute("data-apdf-block");
+      && ["data-apdf-block", "data-apdf-child"].every((k) => prev.getAttribute(k) === first.getAttribute(k));
     first.classList.toggle("apdf-cont", continued);
   }
 }

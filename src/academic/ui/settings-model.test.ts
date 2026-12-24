@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SETTINGS, PDFExportSettings } from "../../settings";
+import { DEFAULT_SETTINGS, PDFExportSettings, PRESETS } from "../../settings";
 import { marginsValue, ptLabel, rowsById, settingGroups } from "./settings-model";
 import { setRowValue } from "./settings-render";
 
@@ -52,6 +52,18 @@ describe("settings model", () => {
     const s = fresh();
     expect(marginsValue(s)).toBe("article");
     expect([s.marginTop, s.marginBottom, s.marginLeft, s.marginRight]).toEqual([37, 35, 42, 42]);
+  });
+
+  it("the Modern preset lands on the standard choices of every menu", () => {
+    const s = { ...fresh(), ...PRESETS.modern, preset: "modern" };
+    const rows = rowsById(settingGroups());
+    expect(marginsValue(s)).toBe("modern");
+    expect(ptLabel(s.fontSize)).toBe("10.5 pt");
+    for (const id of ["fontFamily", "codeFontFamily"]) {
+      const row = rows.get(id);
+      if (row?.kind !== "dropdown") throw new Error("no row");
+      expect(row.options(s)[row.get(s)]).toMatch(/\(bundled\)$/);
+    }
   });
 
   it("the hyphenation language shows only with justified text", () => {

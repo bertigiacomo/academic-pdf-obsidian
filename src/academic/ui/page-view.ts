@@ -9,6 +9,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { bandTops } from "../running-head";
+import { isModern } from "../presets";
 import { App } from "obsidian";
 import type { PDFExportSettings } from "../../settings";
 import { bgImageCssProps, resolveImageUrl } from "../../css-builder";
@@ -64,6 +65,7 @@ const PAGE_CHROME_CSS = `
     position: absolute; display: flex; align-items: flex-end; padding-bottom: 3px;
     border-bottom: 0.4pt solid #000; font-style: italic; white-space: nowrap;
   }
+  .apdf-pg-header.mod-modern { border-bottom: 0; font-style: normal; }
   .mpdf-doc.apdf-pg-content { position: absolute; }
   .apdf-pg-footer { position: absolute; left: 0; right: 0; display: flex; align-items: center; }
   .apdf-pg-footer-rule { border-top: 0.4pt solid #000; }
@@ -298,7 +300,7 @@ export class PageCanvas {
     }
 
     if (layout.hasHeader) {
-      const hdr = createDiv({ cls: "apdf-pg-header" });
+      const hdr = createDiv({ cls: isModern(s) ? "apdf-pg-header mod-modern" : "apdf-pg-header" });
       hdr.setCssStyles({
         top: `${headerTop}px`, left: `${mLeft}px`, right: `${mRight}px`, height: `${headerH}px`,
         fontSize: `${s.headerFontSize}px`, color: s.headerFontColor, fontFamily,

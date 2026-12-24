@@ -2,11 +2,12 @@
 // Our presets (D2). Only these exist: the upstream presets are gone. "LaTeX"
 // reproduces the standard `article` class at 11pt on the chosen paper:
 // Computer Modern, black ink, the class's own margins and baselineskip.
-// More presets will be designed later, each with its own visual review.
+// "Modern" (F11) is a contemporary report: Google Sans, ragged right, space
+// between paragraphs, one green accent; its stylesheet is modern-css.ts.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { DocStyle, PDFExportSettings } from "../settings";
-import { CMU_SERIF_STACK, CMU_TYPEWRITER_STACK } from "./fonts";
+import { CMU_SERIF_STACK, CMU_TYPEWRITER_STACK, GOOGLE_SANS_CODE_STACK, GOOGLE_SANS_STACK } from "./fonts";
 
 /** 11pt in CSS px (1pt = 4/3 px). */
 export const PT11 = 14.667;
@@ -48,10 +49,50 @@ const LATEX: DocStyle = {
   marginBottom: ARTICLE_MARGINS.bottom,
   marginLeft: ARTICLE_MARGINS.left,
   marginRight: ARTICLE_MARGINS.right,
+  justify: true,
+  // \thepage centred; head and foot in the body size, in black.
+  pageNumberPosition: "center",
+  headerFontSize: PT11,
+  headerFontColor: "#000000",
+  footerFontSize: PT11,
+  footerFontColor: "#000000",
 };
 
-export const ACADEMIC_PRESETS: Record<string, DocStyle> = { latex: LATEX };
+/** A 150 mm line on A4: about 80 characters at 10.5pt. */
+export const MODERN_MARGINS = { top: 26, bottom: 26, left: 30, right: 30 } as const;
+const MODERN_INK = "#1b1d21";
+const MODERN_MUTED = "#5d636c";
+
+const MODERN: DocStyle = {
+  ...LATEX,
+  name: "Modern",
+  fontFamily: GOOGLE_SANS_STACK,
+  fontSize: 14, // 10.5pt
+  lineHeight: 1.5,
+  accentColor: "#0d6353",
+  bodyColor: MODERN_INK,
+  boldColor: MODERN_INK,
+  headingColor: MODERN_INK,
+  codeFontFamily: GOOGLE_SANS_CODE_STACK,
+  codeTheme: "modern",
+  marginTop: MODERN_MARGINS.top,
+  marginBottom: MODERN_MARGINS.bottom,
+  marginLeft: MODERN_MARGINS.left,
+  marginRight: MODERN_MARGINS.right,
+  justify: false,
+  pageNumberPosition: "right",
+  headerFontSize: 12, // 9pt
+  headerFontColor: MODERN_MUTED,
+  footerFontSize: 12,
+  footerFontColor: MODERN_MUTED,
+};
+
+export const ACADEMIC_PRESETS: Record<string, DocStyle> = { latex: LATEX, modern: MODERN };
 export const DEFAULT_PRESET = "latex";
+
+export function isModern(s: { preset: string }): boolean {
+  return s.preset === "modern";
+}
 
 /** Hyphenation languages offered when the text is justified. */
 export const HYPHEN_LANGUAGES: Record<string, string> = {

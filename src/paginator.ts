@@ -13,6 +13,7 @@
 import { fillPlaceholders, todayLabel } from "./academic/placeholders"; // academic-pdf hook
 import type { PageNumbering } from "./academic/page-numbers"; // academic-pdf hook
 import type { PageContext, PaginationHooks } from "./academic/pagination-hooks"; // academic-pdf hook
+import { splitTextByLines } from "./academic/text-lines"; // academic-pdf hook
 import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNull, PDFNumber } from "pdf-lib";
 import { PDFExportSettings } from "./settings";
 
@@ -271,7 +272,8 @@ function splitOversizedListItem(
   const nestedIdx = children.findIndex(isListElement);
 
   if (nestedIdx < 0) {
-    const split = splitInlineElement(item, (first) => fits(head(first)), forceSplit);
+    // academic-pdf hook: no single line alone; with items before it, the item can move whole.
+    const split = splitTextByLines(item, (first) => fits(head(first)), forceSplit, forceSplit && itemIndex === 0, splitInlineElement);
     if (!split) return null;
     split[1].addClass("apdf-li-cont"); // academic-pdf hook (F9): class, not inline style
     return [head(split[0]), tail(split[1])];
@@ -738,7 +740,7 @@ function splitElement(
   if (el.tagName === "PRE")   return splitPreElement(el, fits, forceSplit);
   if (el.tagName === "TABLE") return splitTableElement(el as HTMLTableElement, fits, forceSplit);
   if (el.tagName === "UL" || el.tagName === "OL") return splitListElement(el, fits, forceSplit);
-  if (isInlineSplitCandidate(el)) return splitInlineElement(el, fits, forceSplit);
+  if (isInlineSplitCandidate(el)) return splitTextByLines(el, fits, forceSplit, forceSplit, splitInlineElement); // academic-pdf hook
   return null;
 }
 

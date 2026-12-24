@@ -6,7 +6,8 @@ import { applyHeadingNumbers, headingNumbers, stripManualNumber, TITLE_HEADING_A
 import { frontMatterNumbering, pageLabelRanges, toRoman } from "./page-numbers";
 import { applyFigures, isCaption } from "./figures";
 import { collectTocEntries } from "./frontpages";
-import { chooseLineSplit, splitAlgorithm } from "./pagination-hooks";
+import { chooseLineSplit } from "./line-split";
+import { splitAlgorithm } from "./pagination-hooks";
 import { blockSignature, firstChange, resumePoint, suffixStart } from "./ui/resume";
 
 describe("frontmatter", () => {

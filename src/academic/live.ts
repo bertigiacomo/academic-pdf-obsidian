@@ -7,8 +7,11 @@
 import { resolveCodeFont, resolveFont } from "../css-builder";
 import type { PDFExportSettings } from "../settings";
 import { ensureBundledFonts } from "./font-loader";
+import { MODERN_BLOCK_VARS } from "./modern-css";
+import { isModern } from "./presets";
 
-const VARS = ["--apdf-block-font", "--apdf-block-mono"];
+const MODERN_VARS = ["--apdf-accent", ...Object.keys(MODERN_BLOCK_VARS)];
+const VARS = ["--apdf-block-font", "--apdf-block-mono", ...MODERN_VARS];
 
 export function applyLiveStyles(s: PDFExportSettings): void {
   const body = activeDocument.body;
@@ -17,6 +20,10 @@ export function applyLiveStyles(s: PDFExportSettings): void {
   body.addClass("apdf-live");
   body.toggleClass("apdf-paper", s.blockPaper);
   body.setCssProps({ "--apdf-block-font": font, "--apdf-block-mono": mono });
+  // Unset, blocks.css falls back to the LaTeX look.
+  body.setCssProps(isModern(s)
+    ? { "--apdf-accent": s.accentColor, ...MODERN_BLOCK_VARS }
+    : Object.fromEntries(MODERN_VARS.map((v) => [v, ""])));
   void ensureBundledFonts([font, mono]);
 }
 

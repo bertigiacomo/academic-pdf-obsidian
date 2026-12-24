@@ -7,6 +7,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { bandTops } from "../running-head";
+import { isModern } from "../presets";
 import { App, FileSystemAdapter, Notice, TFile } from "obsidian";
 import type { PDFExportSettings } from "../../settings";
 import {
@@ -106,8 +107,10 @@ export async function buildExportDocument(
     const contentHTML = layout.pageNodes.map((n) => n.outerHTML).join("\n");
 
     // academic-pdf (F7): the running head, slanted over a 0.4pt rule, \headsep above the text.
+    // Modern (F11): upright, no rule. Must match PAGE_CHROME_CSS in page-view.ts.
+    const headLook = isModern(s) ? "" : "border-bottom:0.4pt solid #000;font-style:italic;";
     const headerHTML = layout.hasHeader
-      ? `<div style="position:absolute;top:${headerTop}px;left:${mLeft}px;right:${mRight}px;height:${headerH}px;display:flex;align-items:flex-end;padding-bottom:3px;border-bottom:0.4pt solid #000;font-style:italic;font-size:${s.headerFontSize}px;color:${s.headerFontColor};font-family:${fontFamily};white-space:nowrap;">${hfInnerHTML(layout.headerCenter, layout.headerLeft, layout.headerRight)}</div>`
+      ? `<div style="position:absolute;top:${headerTop}px;left:${mLeft}px;right:${mRight}px;height:${headerH}px;display:flex;align-items:flex-end;padding-bottom:3px;${headLook}font-size:${s.headerFontSize}px;color:${s.headerFontColor};font-family:${fontFamily};white-space:nowrap;">${hfInnerHTML(layout.headerCenter, layout.headerLeft, layout.headerRight)}</div>`
       : "";
 
     const footerBorder = s.showFooterBorder ? `border-top:0.4pt solid #000;` : "";

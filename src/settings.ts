@@ -44,6 +44,14 @@ export interface DocStyle {
   marginBottom: number;
   marginLeft: number;
   marginRight: number;
+  // academic-pdf hook (F11): part of the look, so each preset sets its own.
+  /** Justified text with hyphenation in hyphenLang. */
+  justify: boolean;
+  pageNumberPosition: "center" | "left" | "right";
+  headerFontSize: number;
+  headerFontColor: string;
+  footerFontSize: number;
+  footerFontColor: string;
 }
 
 export interface PDFExportSettings extends DocStyle {
@@ -63,8 +71,6 @@ export interface PDFExportSettings extends DocStyle {
   includeTOC: boolean;
   numberHeadings: boolean;
   // academic-pdf hook (F7, src/academic): justified text, inline code frame, running head.
-  /** Justified text with hyphenation in hyphenLang. */
-  justify: boolean;
   hyphenLang: string;
   /** F7: a thin grey frame around inline code. */
   inlineCodeFrame: boolean;
@@ -74,7 +80,6 @@ export interface PDFExportSettings extends DocStyle {
   showHeaderBorder: boolean;
   showFooterBorder: boolean;
   showPageNumbers: boolean;
-  pageNumberPosition: "center" | "left" | "right";
   pageNumberStart: number;
   /** Template for rendering the page number string. Supports {{current}},
    *  {{total}}, and {{title}} placeholders, e.g. "Page {{current}} of {{total}}". */
@@ -83,10 +88,6 @@ export interface PDFExportSettings extends DocStyle {
   showFooterOnFirstPage: boolean;
   headerAlignment: "left" | "center" | "right";
   footerTextAlignment: "left" | "center" | "right";
-  headerFontSize: number;
-  headerFontColor: string;
-  footerFontSize: number;
-  footerFontColor: string;
   linkUnderline: boolean;
   /** Corner radius of images in the export, in px (0 = square). */
   imageRadius: number;
@@ -164,7 +165,6 @@ export const DEFAULT_SETTINGS: PDFExportSettings = {
   titlePage: false,
   includeTOC: false,
   numberHeadings: false,
-  justify: true, // academic-pdf hook (F7)
   hyphenLang: "en",
   inlineCodeFrame: false,
   runningHead: "none",
@@ -172,18 +172,12 @@ export const DEFAULT_SETTINGS: PDFExportSettings = {
   showHeaderBorder: false,
   showFooterBorder: false,
   showPageNumbers: true,
-  pageNumberPosition: "center", // academic-pdf hook (F7): LaTeX's \thepage, centred
   pageNumberStart: 1,
   pageNumberFormat: "{{current}}", // academic-pdf hook (F7)
   showHeaderOnFirstPage: true,
   showFooterOnFirstPage: true,
   headerAlignment:     "right",
   footerTextAlignment: "left",
-  // academic-pdf hook: LaTeX sets head and foot in the body size, in black.
-  headerFontSize: 14.667,
-  headerFontColor: "#000000",
-  footerFontSize: 14.667,
-  footerFontColor: "#000000",
   linkUnderline: false, // academic-pdf hook (F7): hyperref hidelinks
   imageRadius: 0,
   frameEnabled: false,
@@ -245,5 +239,8 @@ export function extractDocStyle(s: PDFExportSettings): DocStyle {
     tableStriped: s.tableStriped, pageBackground: s.pageBackground,
     marginTop: s.marginTop, marginBottom: s.marginBottom,
     marginLeft: s.marginLeft, marginRight: s.marginRight,
+    justify: s.justify, pageNumberPosition: s.pageNumberPosition, // academic-pdf hook (F11)
+    headerFontSize: s.headerFontSize, headerFontColor: s.headerFontColor,
+    footerFontSize: s.footerFontSize, footerFontColor: s.footerFontColor,
   };
 }

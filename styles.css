@@ -644,6 +644,11 @@
   --apdf-rule-thin: 0.4pt;
   --apdf-rule-thick: 0.8pt;
   --apdf-indent: 1.1em;
+  /* A preset other than LaTeX sets the variables read below through var(…, the
+     LaTeX value): MODERN_BLOCK_VARS in modern-css.ts. The accent mixes towards
+     the text in a dark theme, as the box titles do. */
+  --apdf-head: color-mix(in oklab, var(--apdf-accent, var(--apdf-ink)) var(--apdf-accent-mix, 100%), var(--apdf-ink));
+  --apdf-hair: color-mix(in oklab, var(--apdf-ink) var(--apdf-hair-mix, 100%), var(--apdf-bg));
 
   color: var(--apdf-ink);
   font-family: var(--apdf-serif);
@@ -654,16 +659,20 @@
 
 .apdf-algo {
   border-top: var(--apdf-rule-thick) solid var(--apdf-ink);
-  border-bottom: var(--apdf-rule-thick) solid var(--apdf-ink);
+  border-bottom: var(--apdf-algo-foot, var(--apdf-rule-thick)) solid var(--apdf-hair);
   line-height: 1.42;
 }
 
 .apdf-algo-caption {
   padding: 0.3em 0 0.32em;
-  border-bottom: var(--apdf-rule-thin) solid var(--apdf-ink);
+  border-bottom: var(--apdf-rule-thin) solid var(--apdf-hair);
 }
-.apdf-algo-caption b { font-weight: 700; }
-.apdf-algo-name { font-variant-caps: small-caps; letter-spacing: 0.01em; }
+.apdf-algo-caption b { font-weight: 700; color: var(--apdf-head); }
+.apdf-algo-name {
+  font-variant-caps: var(--apdf-name-caps, small-caps);
+  font-weight: var(--apdf-name-weight, inherit);
+  letter-spacing: var(--apdf-name-spacing, 0.01em);
+}
 
 .apdf-algo-io {
   display: grid;
@@ -732,7 +741,7 @@
 .apdf-c {
   margin-left: auto;
   padding-left: 1.5em;
-  font-style: italic;
+  font-style: var(--apdf-comment-style, italic);
   color: var(--apdf-muted);
   white-space: nowrap;
 }
@@ -777,20 +786,26 @@
 .apdf-thm > p:last-child { margin-bottom: 0; }
 
 /* Run-in head, as amsthm: "Theorem 1 (Note). Body…" */
-.apdf-thm-head { font-weight: 700; font-style: normal; margin-right: 0.3em; }
-.apdf-thm-note { font-weight: 400; }
+.apdf-thm-head { font-weight: 700; font-style: normal; margin-right: 0.3em; color: var(--apdf-head); }
+.apdf-thm-note { font-weight: var(--apdf-note-weight, 400); color: var(--apdf-ink); }
 
 /* plain style: theorem, lemma, corollary */
-.apdf-thm--plain { font-style: italic; }
+.apdf-thm--plain { font-style: var(--apdf-thm-style, italic); }
 /* definition style: definition */
 .apdf-thm--definition { font-style: normal; }
+/* Modern sets statements on a panel instead of in italics: nothing here by default. */
+.apdf-thm--plain, .apdf-thm--definition {
+  padding: var(--apdf-thm-pad, 0);
+  border-radius: var(--apdf-thm-radius, 0);
+  background: color-mix(in oklab, var(--apdf-ink) var(--apdf-thm-tint, 0%), transparent);
+}
 /* remark style: remark (italic head, upright body) */
 .apdf-thm--remark { font-style: normal; }
-.apdf-thm--remark .apdf-thm-head { font-weight: 400; font-style: italic; }
+.apdf-thm--remark .apdf-thm-head { font-weight: var(--apdf-remark-weight, 400); font-style: var(--apdf-remark-style, italic); color: var(--apdf-ink); }
 
 /* proof */
 .apdf-proof { font-style: normal; }
-.apdf-proof .apdf-thm-head { font-weight: 400; font-style: italic; }
+.apdf-proof .apdf-thm-head { font-weight: var(--apdf-remark-weight, 400); font-style: var(--apdf-remark-style, italic); color: var(--apdf-ink); }
 /* QED box drawn, not a glyph: CMU has no U+25A1. */
 .apdf-qed {
   float: right;
@@ -804,9 +819,9 @@
 
 .apdf-box {
   --apdf-hue: #4a6fa5;
-  padding: 0.6em 0.9em 0.65em;
-  border: 0.5pt solid color-mix(in oklab, var(--apdf-hue) var(--apdf-box-frame, 48%), var(--apdf-bg));
-  border-radius: 2px;
+  padding: var(--apdf-box-pad, 0.6em 0.9em 0.65em);
+  border: var(--apdf-box-rule, 0.5pt) solid color-mix(in oklab, var(--apdf-hue) var(--apdf-box-frame, 48%), var(--apdf-bg));
+  border-radius: var(--apdf-box-radius, 2px);
   background: color-mix(in oklab, var(--apdf-hue) var(--apdf-box-tint, 6%), var(--apdf-bg));
   line-height: inherit;
 }
@@ -842,6 +857,7 @@
   --apdf-box-tint: 15%;
   --apdf-box-frame: 58%;
   --apdf-box-title: 38%;
+  --apdf-accent-mix: 45%;
 }
 
 /* \ref: a dotted underline shows the number is a link target; an unresolved
@@ -868,6 +884,7 @@ body.apdf-paper .apdf-sheet > .apdf-block {
   --apdf-box-tint: 6%;
   --apdf-box-frame: 48%;
   --apdf-box-title: 78%;
+  --apdf-accent-mix: 100%;
   margin: 0;
 }
 body.apdf-paper .apdf-sheet .apdf-ref--missing { color: inherit; }

@@ -12,6 +12,8 @@ import { App, TFile, requestUrl } from "obsidian";
 import { PAGE_SIZES, PDFExportSettings } from "./settings";
 import { buildAcademicCSS } from "./academic/css"; // academic-pdf hook
 import { buildLatexDocCSS, latexCssInput } from "./academic/latex-css"; // academic-pdf hook
+import { buildModernCSS } from "./academic/modern-css"; // academic-pdf hook (F11)
+import { isModern } from "./academic/presets"; // academic-pdf hook (F11)
 
 // ─── Small utilities ──────────────────────────────────────────────────────────
 
@@ -96,12 +98,15 @@ export function resolveCodeFont(s: PDFExportSettings): string {
 /** Builds the full `.mpdf-doc` stylesheet shared verbatim by the preview
  *  shadow DOM and the export print HTML.
  *  academic-pdf hook (D2, F7): the upstream preset styles are gone; the
- *  document is typeset by the LaTeX stylesheet, then the block styles. */
+ *  document is typeset by the LaTeX stylesheet, then the block styles. The
+ *  Modern preset (F11) restyles the same structure on top of them. */
 export function buildDocCSS(s: PDFExportSettings, isRTL = false): string {
   const font = resolveFont(s);
   const codeFont = resolveCodeFont(s);
+  const modern = isModern(s);
   return buildLatexDocCSS(latexCssInput(s, font, codeFont, clampImageRadius(s.imageRadius), isRTL))
-    + buildAcademicCSS({ bodyColor: "#000000", pageBackground: s.pageBackground, font, codeFont });
+    + buildAcademicCSS({ bodyColor: modern ? s.bodyColor : "#000000", pageBackground: s.pageBackground, font, codeFont })
+    + (modern ? buildModernCSS({ accent: s.accentColor, ink: s.bodyColor }) : "");
 }
 
 // ─── MathJax CSS extraction ───────────────────────────────────────────────────

@@ -9,11 +9,14 @@
 //   - a code block that fits a page moves whole when splitting it would
 //     leave little room unused, and a split leaves at least 3 lines on each
 //     side.
+// Paragraphs and list items keep at least 2 lines on each side: that rule is
+// in text-lines.ts, called by the upstream splitters.
 // Every rule looks only at the block being placed and the ones after it,
 // never back: the resumed pagination in pipeline.ts relies on that.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { splitPreElement } from "../paginator";
+import { chooseLineSplit } from "./line-split";
 
 type Fits = (node: HTMLElement) => boolean;
 type Split = [HTMLElement, HTMLElement] | null;
@@ -56,25 +59,6 @@ export const KEEP_TOGETHER_GAP = 0.25;
 const HEADING = /^H[1-6]$/;
 
 // ─── Line-based splits ──────────────────────────────────────────────────────
-
-/**
- * Where to cut a block of `total` lines when the first `fit` lines fit.
- * Returns the number of lines that go first, or null for no split.
- * Pure: the rule shared by code and algorithms.
- */
-export function chooseLineSplit(total: number, fit: number, min: number, force: boolean): number | null {
-  if (total < 2) return null;
-  let n = Math.min(fit, total - 1);
-  if (!force) {
-    if (n < min) return null;
-    if (total - n < min) n = total - min;
-    if (n < min) return null;
-    return n;
-  }
-  // Forced (block taller than a page, alone on it): always progress.
-  if (total - n < min && total - min >= 1) n = Math.min(n, total - min);
-  return Math.max(1, n);
-}
 
 /** Largest n in [lo, hi] with ok(n), assuming ok is monotone; lo - 1 if none. */
 function largest(lo: number, hi: number, ok: (n: number) => boolean): number {

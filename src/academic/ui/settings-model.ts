@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { PAGE_SIZES, PRESETS, PDFExportSettings } from "../../settings";
-import { ARTICLE_LINE_HEIGHT, ARTICLE_MARGINS, HYPHEN_LANGUAGES } from "../presets";
+import { ARTICLE_LINE_HEIGHT, ARTICLE_MARGINS, HYPHEN_LANGUAGES, MODERN_MARGINS } from "../presets";
 import { isRunningHead } from "../running-head";
 import { ACADEMIC_CODE_FONT_OPTIONS, ACADEMIC_FONT_OPTIONS } from "../fonts";
 
@@ -135,10 +135,10 @@ function lineSpacingOptions(s: Settings): Record<string, string> {
 interface Sides { top: number; bottom: number; left: number; right: number }
 const even = (mm: number): Sides => ({ top: mm, bottom: mm, left: mm, right: mm });
 export const MARGIN_PRESETS: Record<string, Sides> = {
-  article: { ...ARTICLE_MARGINS }, narrow: even(15), normal: even(25), wide: even(35),
+  article: { ...ARTICLE_MARGINS }, modern: { ...MODERN_MARGINS }, narrow: even(15), normal: even(25), wide: even(35),
 };
 const MARGIN_LABELS: Record<string, string> = {
-  article: "LaTeX article", narrow: "Narrow · 15 mm", normal: "Normal · 25 mm", wide: "Wide · 35 mm", custom: "Custom",
+  article: "LaTeX article", modern: "Modern report", narrow: "Narrow · 15 mm", normal: "Normal · 25 mm", wide: "Wide · 35 mm", custom: "Custom",
 };
 
 /** Session-only: the user picked "Custom" while the four sides are still
@@ -367,7 +367,7 @@ export function settingGroups(version = ""): Group[] {
         },
         {
           id: "runningHead", name: "Running head", modalName: "Header", kind: "dropdown", modal: true, structural: true,
-          desc: "The line at the top of each page, under a thin rule.",
+          desc: "The line at the top of each page.",
           options: () => ({ none: "None", section: "Current section", title: "Note title", custom: "Custom text" }),
           get: (s) => s.runningHead,
           set: (s, v) => { s.runningHead = isRunningHead(v) ? v : "none"; if (s.runningHead !== "none") s.showHeader = true; },
@@ -396,7 +396,7 @@ export function settingGroups(version = ""): Group[] {
       id: "about", heading: "About", icon: "info", modal: false,
       rows: [{
         id: "about", name: `Academic PDF ${version}`.trim(), kind: "action",
-        desc: "Based on Advanced PDF Export by ShrekBytes, under GPL-3.0. Computer Modern fonts under the SIL Open Font License.",
+        desc: "Based on Advanced PDF Export by ShrekBytes, under GPL-3.0. Computer Modern and Google Sans fonts under the SIL Open Font License.",
         buttons: [{ text: "Release notes", run: (ctx) => ctx.openUrl(RELEASES_URL) }],
       }],
     },

@@ -19,8 +19,15 @@ import cmuTypewriterRegular from "./fonts/cmu-typewriter-regular.woff2";
 import cmuTypewriterBold from "./fonts/cmu-typewriter-bold.woff2";
 import cmuTypewriterItalic from "./fonts/cmu-typewriter-italic.woff2";
 import cmuTypewriterBoldItalic from "./fonts/cmu-typewriter-bolditalic.woff2";
+import googleSansRegular from "./fonts/google-sans-regular.woff2";
+import googleSansBold from "./fonts/google-sans-bold.woff2";
+import googleSansItalic from "./fonts/google-sans-italic.woff2";
+import googleSansBoldItalic from "./fonts/google-sans-bolditalic.woff2";
+import googleSansCodeRegular from "./fonts/google-sans-code-regular.woff2";
+import googleSansCodeBold from "./fonts/google-sans-code-bold.woff2";
 import {
   BundledFace, BundledFamily, CMU_SERIF_FAMILY, CMU_TYPEWRITER_FAMILY,
+  GOOGLE_SANS_CODE_FAMILY, GOOGLE_SANS_FAMILY,
   buildFontFaceCSS, bundledFamiliesIn,
 } from "./fonts";
 
@@ -42,6 +49,17 @@ const FACES: Record<BundledFamily, BundledFace[]> = {
     { weight: 700, style: "normal", base64: cmuTypewriterBold, metrics: m(89.404, 42.871) },
     { weight: 400, style: "italic", base64: cmuTypewriterItalic, metrics: m(85.400, 40.186) },
     { weight: 700, style: "italic", base64: cmuTypewriterBoldItalic, metrics: m(89.404, 42.871) },
+  ],
+  [GOOGLE_SANS_FAMILY]: [
+    { weight: 400, style: "normal", base64: googleSansRegular },
+    { weight: 700, style: "normal", base64: googleSansBold },
+    { weight: 400, style: "italic", base64: googleSansItalic },
+    { weight: 700, style: "italic", base64: googleSansBoldItalic },
+  ],
+  // No italics: the Modern stylesheet sets none in code.
+  [GOOGLE_SANS_CODE_FAMILY]: [
+    { weight: 400, style: "normal", base64: googleSansCodeRegular },
+    { weight: 700, style: "normal", base64: googleSansCodeBold },
   ],
 };
 
